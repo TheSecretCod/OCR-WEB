@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Web - Reconocimiento de Texto</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🖊️ OCR Web</h1>
+            <p>Dibuja texto y reconócelo al instante</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Panel de Herramientas -->
+            <div class="tools-panel">
+                <div class="tool-group">
+                    <label for="colorPicker" class="tool-label">Color del pincel:</label>
+                    <input type="color" id="colorPicker" value="#00ff88" class="color-picker" 
+                           aria-label="Seleccionar color del pincel">
+                </div>
+                <div class="tool-group">
+                    <label for="brushSize" class="tool-label">Grosor del pincel:</label>
+                    <input type="range" id="brushSize" min="1" max="30" value="8" class="slider"
+                           aria-label="Ajustar grosor del pincel">
+                    <span id="brushSizeValue" class="size-value">8px</span>
+                </div>
+            </div>
+
+            <!-- Área de Dibujo -->
+            <div class="drawing-area">
+                <canvas id="drawingCanvas" width="800" height="400" 
+                        aria-label="Área de dibujo para escribir texto a reconocer"
+                        role="img"></canvas>
+                <div class="canvas-overlay" id="canvasOverlay">
+                    <p>Dibuja aquí el texto que quieres reconocer</p>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="controls">
+                <button id="clearBtn" class="btn btn-secondary" aria-label="Limpiar área de dibujo">
+                    🗑️ Limpiar Todo
+                </button>
+                <button id="recognizeBtn" class="btn btn-primary" aria-label="Reconocer texto dibujado">
+                    🔍 Reconocer Texto
+                </button>
+                <button id="downloadBtn" class="btn btn-success" aria-label="Descargar texto reconocido">
+                    💾 Descargar Texto
+                </button>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-section">
+                <h3>📄 Texto Reconocido</h3>
+                <div class="results-container">
+                    <label for="resultText" class="sr-only">Área de texto con el resultado del reconocimiento</label>
+                    <textarea id="resultText" placeholder="El texto reconocido aparecerá aquí..." 
+                             readonly aria-label="Texto reconocido por el sistema OCR"></textarea>
+                    <div class="results-info">
+                        <div id="confidence" class="confidence" aria-live="polite"></div>
+                        <div id="processingTime" class="processing-time" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consejos -->
+            <div class="tips">
+                <h4>💡 Consejos para mejor reconocimiento:</h4>
+                <ul>
+                    <li>Usa letras <strong>MAYÚSCULAS</strong> y claras</li>
+                    <li>Mantén un <strong>trazo continuo</strong></li>
+                    <li>Haz letras <strong>grandes</strong> y bien separadas</li>
+                    <li>Evita texto <strong>cursivo</strong> o muy decorado</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Tesseract.js | Hecho con ❤️ para GitHub Pages</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" aria-live="polite" aria-label="Procesando imagen">
+        <div class="loading-content">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Procesando imagen...</p>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <span id="progressText">Iniciando...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
